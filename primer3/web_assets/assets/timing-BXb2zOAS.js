@@ -1,0 +1,1 @@
+var e=[.215,.61,.355,1],t={fast:120,mid:200,slow:300};export{e as n,t};

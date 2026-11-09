@@ -1,0 +1,146 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Pre-compiled Cython extensions (rebuilt in Docker for target Python)
+primer3/*.so
+primer3/*.o
+
+# libprimer3 compiled objects (rebuilt via make in Docker)
+primer3/src/libprimer3/*.o
+primer3/src/libprimer3/*.a
+# Keep libprimer3 source files (.c, .h, .txt, config files)
+# Keep prebuilt binaries only if no compiler available? No, rebuild from source.
+primer3/src/libprimer3/primer3_core
+primer3/src/libprimer3/ntthal
+primer3/src/libprimer3/ntdpal
+primer3/src/libprimer3/oligotm
+primer3/src/libprimer3/amplicon3_core
+primer3/src/libprimer3/long_seq_tm_test
+primer3/src/libprimer3/primer3_masker
+
+# Node dependencies (installed in Docker)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.log
+
+# pnpm store and operation locks (the image installs its own dependencies)
+.pnpm-store/
+pnpm-store-operation-locks/
+
+# Pre-built frontend assets (rebuilt fresh in node-builder stage)
+primer3/web_assets/
+
+# npm cache
+.npm/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# Data directories (mounted as volume)
+primer-data/
+uploads/
+jobs/
+tmp/
+*.fai
+*.fasta
+*.fa
+*.fastq
+*.fq
+*.gff
+*.gff3
+*.gtf
+*.bed
+*.bam
+*.sam
+*.vcf
+
+# Compressed backup files at the build-context root. A .dockerignore pattern's
+# `*` does not cross `/`, so `*.gz` matches only a top-level `<name>.gz` and
+# does NOT match a nested archive such as `bin/blast/ncbi-blast-...tar.gz`. The
+# BLAST+ archives are therefore already part of the build context and the two
+# negations below are currently no-ops (they remove nothing from the exclusion
+# set). They are kept as explicit documentation of intent and would take effect
+# if this glob were ever widened to `**/*.gz`. The Dockerfile prunes every
+# non-target-platform archive after `COPY bin/`, so no macOS/Windows archive
+# reaches the runtime image.
+*.gz
+!bin/blast/
+!bin/blast/ncbi-blast-2.17.0+-x64-linux.tar (1).gz
+
+# Optional tool payloads are installed/staged by the image builder; keep only
+# their layout notes in the Docker context.
+bin/bowtie/*
+!bin/bowtie/README.md
+bin/samtools/*
+!bin/samtools/README.md
+bin/seqkit/*
+!bin/seqkit/README.md
+
+# Tests
+tests/
+coverage/
+.coverage
+htmlcov/
+
+# Documentation build
+docs/_build/
+
+# Agent / tooling
+.agents/
+.slim/
+.hermes/
+skills/
+.agent-loop-runner.cjs
+.cursor-openai-bridge.cjs
+.ark-crowdtest-display-prompt.txt
+findings.md
+progress.md
+task_plan.md
+primer-web-hermes-prompt*.md
+*.log
+logs/
+
+# Docker metadata
+.docker-data/
+
+# PyInstaller build artifacts
+packaging/build/
+packaging/dist/
+*.spec.bak
+
+# OS
+.DS_Store
+Thumbs.db

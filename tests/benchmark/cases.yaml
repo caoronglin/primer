@@ -1,0 +1,1113 @@
+{
+  "version": 4,
+  "description": "B1 synthetic specificity cases; the .yaml file is JSON-compatible YAML so no PyYAML dependency is required.",
+  "cases": [
+    {
+      "id": "exact_on_target",
+      "chromosome": "b1_exact_on_target",
+      "left_sequence": "TGCTCAGTAAAGACCGCCTTAA",
+      "right_sequence": "TAATTATTCTAATCCCGCTTAA",
+      "expected": "will_amplify",
+      "category": "exact_match",
+      "reason": "one exact forward/reverse pair",
+      "expected_target": {
+        "seqid": "b1_exact_on_target",
+        "left_start": 50,
+        "right_end": 2049
+      },
+      "expected_seqid": "b1_exact_on_target",
+      "left_genomic_start": 51,
+      "right_genomic_end": 2049,
+      "product_size": 2000,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_exact_on_target",
+        "right_contig": "b1_exact_on_target",
+        "left_start": 50,
+        "right_start": 2027,
+        "max_amplicon_length": 2000,
+        "construction": "exact_pair_at_2000_bp_cap"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 120,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 180,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "five_prime_mismatch_1_1",
+      "chromosome": "b1_five_prime_mismatch_1_1",
+      "left_sequence": "CCACACCTTATGCTTTACTTAA",
+      "right_sequence": "TTCTCTTGGACACTTTACTTAA",
+      "expected": "will_not_amplify",
+      "category": "five_prime_mismatch",
+      "reason": "1 mismatch(es) outside the 3-prime seed",
+      "expected_target": {
+        "seqid": "b1_five_prime_mismatch_1_1",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_five_prime_mismatch_1_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_five_prime_mismatch_1_1",
+        "right_contig": "b1_five_prime_mismatch_1_1",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_5p_substitutions_1"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 1230,
+            "mismatches": 1,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 1290,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "five_prime_mismatch_1_2",
+      "chromosome": "b1_five_prime_mismatch_1_2",
+      "left_sequence": "AATTTGGTCGTGCACCGCTTAA",
+      "right_sequence": "AAGGACACATCAGCCGCCTTAA",
+      "expected": "will_not_amplify",
+      "category": "five_prime_mismatch",
+      "reason": "1 mismatch(es) outside the 3-prime seed",
+      "expected_target": {
+        "seqid": "b1_five_prime_mismatch_1_2",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_five_prime_mismatch_1_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_five_prime_mismatch_1_2",
+        "right_contig": "b1_five_prime_mismatch_1_2",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_5p_substitutions_1"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 1240,
+            "mismatches": 1,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 1300,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "five_prime_mismatch_2_1",
+      "chromosome": "b1_five_prime_mismatch_2_1",
+      "left_sequence": "AACAGAACTCGCAAGCACTTAA",
+      "right_sequence": "TCTACTGTTGATTGTGACTTAA",
+      "expected": "will_not_amplify",
+      "category": "five_prime_mismatch",
+      "reason": "2 mismatch(es) outside the 3-prime seed",
+      "expected_target": {
+        "seqid": "b1_five_prime_mismatch_2_1",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_five_prime_mismatch_2_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_five_prime_mismatch_2_1",
+        "right_contig": "b1_five_prime_mismatch_2_1",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_5p_substitutions_2"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 1330,
+            "mismatches": 2,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 1390,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "five_prime_mismatch_2_2",
+      "chromosome": "b1_five_prime_mismatch_2_2",
+      "left_sequence": "TCTCGCATCCCGGGCCTCTTAA",
+      "right_sequence": "AATCTTATCGTCGGCAACTTAA",
+      "expected": "will_not_amplify",
+      "category": "five_prime_mismatch",
+      "reason": "2 mismatch(es) outside the 3-prime seed",
+      "expected_target": {
+        "seqid": "b1_five_prime_mismatch_2_2",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_five_prime_mismatch_2_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_five_prime_mismatch_2_2",
+        "right_contig": "b1_five_prime_mismatch_2_2",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_5p_substitutions_2"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 1340,
+            "mismatches": 2,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 1400,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "five_prime_mismatch_3_1",
+      "chromosome": "b1_five_prime_mismatch_3_1",
+      "left_sequence": "CACTAAGCGTTTGCAGCCTTAA",
+      "right_sequence": "GCTTACGTGTCGATGTACTTAA",
+      "expected": "will_not_amplify",
+      "category": "five_prime_mismatch",
+      "reason": "3 mismatch(es) outside the 3-prime seed",
+      "expected_target": {
+        "seqid": "b1_five_prime_mismatch_3_1",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_five_prime_mismatch_3_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_five_prime_mismatch_3_1",
+        "right_contig": "b1_five_prime_mismatch_3_1",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_5p_substitutions_3"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 1430,
+            "mismatches": 3,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 1490,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "five_prime_mismatch_3_2",
+      "chromosome": "b1_five_prime_mismatch_3_2",
+      "left_sequence": "AAGGAGCTTAATGCACACTTAA",
+      "right_sequence": "TCGTACATACGACAATGCTTAA",
+      "expected": "will_not_amplify",
+      "category": "five_prime_mismatch",
+      "reason": "3 mismatch(es) outside the 3-prime seed",
+      "expected_target": {
+        "seqid": "b1_five_prime_mismatch_3_2",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_five_prime_mismatch_3_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_five_prime_mismatch_3_2",
+        "right_contig": "b1_five_prime_mismatch_3_2",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_5p_substitutions_3"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 1440,
+            "mismatches": 3,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 1500,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_prime_seed_mismatch_1_1",
+      "chromosome": "b1_three_prime_seed_mismatch_1_1",
+      "left_sequence": "CATTAGGTTATCCCAAACTTAA",
+      "right_sequence": "TCTTCGCATGAAAGCGGCTTAA",
+      "expected": "will_amplify",
+      "category": "three_prime_seed_mismatch",
+      "reason": "1 mismatch(es) within the 3-prime seed but terminal base remains usable",
+      "expected_target": {
+        "seqid": "b1_three_prime_seed_mismatch_1_1",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_three_prime_seed_mismatch_1_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_three_prime_seed_mismatch_1_1",
+        "right_contig": "b1_three_prime_seed_mismatch_1_1",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_3p_seed_substitutions_1_terminal_pentamer_intact"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 2230,
+            "mismatches": 1,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 2290,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_prime_seed_mismatch_1_2",
+      "chromosome": "b1_three_prime_seed_mismatch_1_2",
+      "left_sequence": "GAGTACGCATGGGTCCACTTAA",
+      "right_sequence": "ATCGAGAATTACGGGTCCTTAA",
+      "expected": "will_amplify",
+      "category": "three_prime_seed_mismatch",
+      "reason": "1 mismatch(es) within the 3-prime seed but terminal base remains usable",
+      "expected_target": {
+        "seqid": "b1_three_prime_seed_mismatch_1_2",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_three_prime_seed_mismatch_1_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_three_prime_seed_mismatch_1_2",
+        "right_contig": "b1_three_prime_seed_mismatch_1_2",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_3p_seed_substitutions_1_terminal_pentamer_intact"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 2240,
+            "mismatches": 1,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 2300,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_prime_seed_mismatch_2_1",
+      "chromosome": "b1_three_prime_seed_mismatch_2_1",
+      "left_sequence": "TACTTCTCGTGTCGCGGCTTAA",
+      "right_sequence": "TATAATCATAGAATCAACTTAA",
+      "expected": "will_amplify",
+      "category": "three_prime_seed_mismatch",
+      "reason": "2 mismatch(es) within the 3-prime seed but terminal base remains usable",
+      "expected_target": {
+        "seqid": "b1_three_prime_seed_mismatch_2_1",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_three_prime_seed_mismatch_2_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_three_prime_seed_mismatch_2_1",
+        "right_contig": "b1_three_prime_seed_mismatch_2_1",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_3p_seed_substitutions_2_terminal_pentamer_intact"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 2330,
+            "mismatches": 2,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 2390,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_prime_seed_mismatch_2_2",
+      "chromosome": "b1_three_prime_seed_mismatch_2_2",
+      "left_sequence": "TAGCACGGAGGACCTGCCTTAA",
+      "right_sequence": "CGAGGACCTACTTAGTTCTTAA",
+      "expected": "will_amplify",
+      "category": "three_prime_seed_mismatch",
+      "reason": "2 mismatch(es) within the 3-prime seed but terminal base remains usable",
+      "expected_target": {
+        "seqid": "b1_three_prime_seed_mismatch_2_2",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_three_prime_seed_mismatch_2_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_three_prime_seed_mismatch_2_2",
+        "right_contig": "b1_three_prime_seed_mismatch_2_2",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_3p_seed_substitutions_2_terminal_pentamer_intact"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 2340,
+            "mismatches": 2,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 2400,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal_mismatch_1",
+      "chromosome": "b1_terminal_mismatch_1",
+      "left_sequence": "GTGAATGCCGGCTTGTTCTTAA",
+      "right_sequence": "TCTTGGTGGCGAGGTTACTTAA",
+      "expected": "will_not_amplify",
+      "category": "three_prime_terminal_mismatch",
+      "reason": "first base at the 3-prime terminus mismatches",
+      "expected_target": {
+        "seqid": "b1_terminal_mismatch_1",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_terminal_mismatch_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_terminal_mismatch_1",
+        "right_contig": "b1_terminal_mismatch_1",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "right_3p_terminal_substitution"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 4130,
+            "mismatches": 1,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 4190,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal_mismatch_2",
+      "chromosome": "b1_terminal_mismatch_2",
+      "left_sequence": "TCAGACAGGCGATGTACCTTAA",
+      "right_sequence": "CCTACCATAGGTAAAGCCTTAA",
+      "expected": "will_not_amplify",
+      "category": "three_prime_terminal_mismatch",
+      "reason": "first base at the 3-prime terminus mismatches",
+      "expected_target": {
+        "seqid": "b1_terminal_mismatch_2",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_terminal_mismatch_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_terminal_mismatch_2",
+        "right_contig": "b1_terminal_mismatch_2",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "right_3p_terminal_substitution"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 4140,
+            "mismatches": 1,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 4200,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "indel_paralog_1bp",
+      "chromosome": "b1_indel_paralog_1bp",
+      "left_sequence": "GACTTTATGCTAAGCTGCTTAA",
+      "right_sequence": "GACTGGGTCAATACGACCTTAA",
+      "expected": "will_amplify",
+      "category": "indel",
+      "reason": "1-base insertion after primer position 11: the ungapped Bowtie hit is absent, while the authoritative BLAST gapped alignment is full-length with an intact 3' end, so the paralog amplifies (owner decision 2026-09-17: BLAST takes precedence)",
+      "expected_target": {
+        "seqid": "b1_indel_paralog_1bp",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_indel_paralog_1bp",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_indel_paralog_1bp",
+        "right_contig": "b1_indel_paralog_1bp",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_internal_insertion_1"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 5130,
+            "mismatches": 0,
+            "gaps": 1
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 5190,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": []
+      }
+    },
+    {
+      "id": "indel_paralog_2bp",
+      "chromosome": "b1_indel_paralog_2bp",
+      "left_sequence": "TCGAGTCTGACCCTTAACTTAA",
+      "right_sequence": "GCCACACGAATGCAAGTCTTAA",
+      "expected": "will_amplify",
+      "category": "indel",
+      "reason": "2-base insertion after primer position 11: the ungapped Bowtie hit is absent, while the authoritative BLAST gapped alignment is full-length with an intact 3' end, so the paralog amplifies (owner decision 2026-09-17: BLAST takes precedence)",
+      "expected_target": {
+        "seqid": "b1_indel_paralog_2bp",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_indel_paralog_2bp",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_indel_paralog_2bp",
+        "right_contig": "b1_indel_paralog_2bp",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_internal_insertion_1"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 5140,
+            "mismatches": 0,
+            "gaps": 2
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 5200,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": []
+      }
+    },
+    {
+      "id": "indel_paralog_3bp",
+      "chromosome": "b1_indel_paralog_3bp",
+      "left_sequence": "AATCATGGGCTGATACCCTTAA",
+      "right_sequence": "ATTTGATAACCTGTGCGCTTAA",
+      "expected": "will_amplify",
+      "category": "indel",
+      "reason": "3-base insertion after primer position 11: the ungapped Bowtie hit is absent, while the authoritative BLAST gapped alignment is full-length with an intact 3' end, so the paralog amplifies (owner decision 2026-09-17: BLAST takes precedence)",
+      "expected_target": {
+        "seqid": "b1_indel_paralog_3bp",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_indel_paralog_3bp",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_indel_paralog_3bp",
+        "right_contig": "b1_indel_paralog_3bp",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "left_internal_insertion_1"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 5150,
+            "mismatches": 0,
+            "gaps": 3
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 5210,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": []
+      }
+    },
+    {
+      "id": "tandem_repeat_1",
+      "chromosome": "b1_tandem_repeat_1",
+      "left_sequence": "TATACGATGTCGCTGCGCTTAA",
+      "right_sequence": "AAGCTGAAGACCGAGCTCTTAA",
+      "expected": "will_amplify",
+      "category": "tandem_repeat",
+      "reason": "same subject contains two binding sites for each primer",
+      "expected_target": {
+        "seqid": "b1_tandem_repeat_1",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_tandem_repeat_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_tandem_repeat_1",
+        "right_contig": "b1_tandem_repeat_1",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "two_exact_products_on_same_contig"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 6030,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 6090,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          },
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "tandem_repeat_2",
+      "chromosome": "b1_tandem_repeat_2",
+      "left_sequence": "AACATGTTACTGCTATCCTTAA",
+      "right_sequence": "CATGTCAGTTAGACATACTTAA",
+      "expected": "will_amplify",
+      "category": "tandem_repeat",
+      "reason": "same subject contains two binding sites for each primer",
+      "expected_target": {
+        "seqid": "b1_tandem_repeat_2",
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": "b1_tandem_repeat_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_tandem_repeat_2",
+        "right_contig": "b1_tandem_repeat_2",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "two_exact_products_on_same_contig"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "end": 6040,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "synthetic_10kb",
+            "start": 6100,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          },
+          {
+            "seqid": "synthetic_10kb",
+            "length": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "cross_chromosome_one_sided_1",
+      "chromosome": "b1_cross_chromosome_one_sided_1_left",
+      "left_sequence": "TAAGGGAGCTTCGGTACCTTAA",
+      "right_sequence": "GCTGCATGTTGGCGCGTCTTAA",
+      "expected": "will_not_amplify",
+      "category": "cross_chromosome",
+      "reason": "left and right sites are on different subjects",
+      "expected_target": {
+        "seqid": null,
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": null,
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_cross_chromosome_one_sided_1_left",
+        "right_contig": "b1_cross_chromosome_one_sided_1_right",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "split_pair_across_contigs"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "cross_1_A",
+            "end": 7020,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "cross_1_B",
+            "start": 7080,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": []
+      }
+    },
+    {
+      "id": "cross_chromosome_one_sided_2",
+      "chromosome": "b1_cross_chromosome_one_sided_2_left",
+      "left_sequence": "AACAAGGCGACGTGGCGCTTAA",
+      "right_sequence": "GAATCCGCATACCAGGTCTTAA",
+      "expected": "will_not_amplify",
+      "category": "cross_chromosome",
+      "reason": "left and right sites are on different subjects",
+      "expected_target": {
+        "seqid": null,
+        "left_start": 50,
+        "right_end": 202
+      },
+      "expected_seqid": null,
+      "left_genomic_start": 51,
+      "right_genomic_end": 202,
+      "product_size": 153,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_cross_chromosome_one_sided_2_left",
+        "right_contig": "b1_cross_chromosome_one_sided_2_right",
+        "left_start": 50,
+        "right_start": 180,
+        "max_amplicon_length": 2000,
+        "construction": "split_pair_across_contigs"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "cross_2_A",
+            "end": 7020,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "cross_2_B",
+            "start": 7080,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": []
+      }
+    },
+    {
+      "id": "distance_over_2000_1",
+      "chromosome": "b1_distance_over_2000_1",
+      "left_sequence": "GTCGGCGTATTCAACCGCTTAA",
+      "right_sequence": "TCACAAATTCTATATGGCTTAA",
+      "expected": "will_not_amplify",
+      "category": "long_product",
+      "reason": "oriented product is 2001 bp, one base beyond the B1 2000 bp bound",
+      "expected_target": {
+        "seqid": "b1_distance_over_2000_1",
+        "left_start": 50,
+        "right_end": 2050
+      },
+      "expected_seqid": "b1_distance_over_2000_1",
+      "left_genomic_start": 51,
+      "right_genomic_end": 2050,
+      "product_size": 2001,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_distance_over_2000_1",
+        "right_contig": "b1_distance_over_2000_1",
+        "left_start": 50,
+        "right_start": 2028,
+        "max_amplicon_length": 2000,
+        "construction": "same_contig_product_at_2001_bp"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "long_subject",
+            "end": 7010,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "long_subject",
+            "start": 9430,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "long_subject",
+            "length": 2420
+          }
+        ]
+      }
+    },
+    {
+      "id": "distance_over_2000_2",
+      "chromosome": "b1_distance_over_2000_2",
+      "left_sequence": "GGATGACTTAGGCGGGCCTTAA",
+      "right_sequence": "AGCTAATGACGATGAACCTTAA",
+      "expected": "will_not_amplify",
+      "category": "long_product",
+      "reason": "oriented product is 2493 bp, beyond the B1 2000 bp bound",
+      "expected_target": {
+        "seqid": "b1_distance_over_2000_2",
+        "left_start": 50,
+        "right_end": 2542
+      },
+      "expected_seqid": "b1_distance_over_2000_2",
+      "left_genomic_start": 51,
+      "right_genomic_end": 2542,
+      "product_size": 2493,
+      "engine_input": {
+        "reference": "synthetic_10kb.fa",
+        "left_contig": "b1_distance_over_2000_2",
+        "right_contig": "b1_distance_over_2000_2",
+        "left_start": 50,
+        "right_start": 2520,
+        "max_amplicon_length": 2000,
+        "construction": "same_contig_product_over_2000_bp"
+      },
+      "legacy_reference_observation": {
+        "left_sites": [
+          {
+            "seqid": "long_subject",
+            "end": 7020,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "right_sites": [
+          {
+            "seqid": "long_subject",
+            "start": 9440,
+            "mismatches": 0,
+            "gaps": 0
+          }
+        ],
+        "products": [
+          {
+            "seqid": "long_subject",
+            "length": 2420
+          }
+        ]
+      }
+    }
+  ],
+  "fixture_format": "b1-synthetic-reference-v2",
+  "ground_truth_version": "2026-09-17"
+}

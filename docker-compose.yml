@@ -1,0 +1,67 @@
+services:
+  primer-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: primer-workbench:3.9.3
+    container_name: primer-web
+    restart: unless-stopped
+    # Keep the service local to the host by default. The container still
+    # listens on all interfaces for Docker networking, but Docker does not
+    # publish it on external host interfaces.
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - primer-data:/data/primer-data
+    environment:
+      # The image CMD listens on 0.0.0.0:8000 (fixed). Expose a different
+      # host port by changing the ports mapping below, not these variables.
+      - PRIMER_DATA_DIR=/data/primer-data
+      - PRIMER_OPEN_BROWSER=false
+      # Keep the app-level upload cap aligned with any reverse proxy
+      # client_max_body_size in front of this service (8 GiB = app default).
+      - PRIMER_MAX_UPLOAD_SIZE=8589934592
+      - PRIMER_MAX_WORKERS=4
+      - PRIMER_JOB_IO_WORKERS=2
+      - PRIMER_JOB_EXTERNAL_WORKERS=1
+      - PRIMER_BOWTIE_BUILD_THREADS=2
+      # Retention sweeps for abandoned uploads and window caches.
+      - PRIMER_CLEANUP_INTERVAL_SECONDS=3600
+      - PRIMER_BOWTIE_WINDOW_CACHE_LIMIT=64
+      # Starlette spools multipart bodies with Python's tempfile, which follows
+      # TMPDIR. Point it at the data volume so a large upload is staged on disk
+      # instead of consuming RAM through the /tmp tmpfs; the directory is created
+      # by Settings.ensure_dirs() (data_dir/tmp) at startup.
+      - TMPDIR=/data/primer-data/tmp
+    # The app writes only to the data volume and /tmp (tmpfs), so the root
+    # filesystem can stay read-only. No capability is required at runtime.
+    init: true
+    read_only: true
+    tmpfs:
+      # Bounded on purpose: an unbounded tmpfs silently eats half of the host
+      # RAM, and a runaway spool would be OOM-killed instead of failing fast.
+      - /tmp:size=1g,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 512
+    # Give the lifespan handler time to mark queued jobs interrupted.
+    stop_grace_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 8g
+          # Match the service-level pids_limit for modern Compose validators.
+          pids: 512
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/ready"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  primer-data:
+    driver: local

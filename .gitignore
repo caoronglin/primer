@@ -1,0 +1,169 @@
+# Python build products and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+.venv315/
+venv/
+env/
+# 云原生开发在 .venv 内落下的解释器记录 / 备份（运行时产物）
+.venv/cloud-dev-python
+.venv/bin/python-venv
+
+# Local CI tool cache (Bowtie etc.) provisioned by scripts/prepare_bowtie.sh.
+.ci-tools/
+
+# Native build products: release scripts build these from source.
+primer3/*.so
+primer3/*.pyd
+primer3/*.o
+primer3/src/libprimer3/*.o
+primer3/src/libprimer3/*.a
+primer3/src/libprimer3/primer3_core
+primer3/src/libprimer3/ntthal
+primer3/src/libprimer3/ntdpal
+primer3/src/libprimer3/oligotm
+primer3/src/libprimer3/primer3_masker
+primer3/src/libprimer3/amplicon3_core
+primer3/src/libprimer3/long_seq_tm_test
+
+# Historical compressed source/artifact backups are not release source.
+*.gz
+*.tar.gz
+*.zip
+
+# Frontend products and pnpm state
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.npm/
+.npm-cache/
+.npmrc
+# pnpm keeps its content-addressable store inside the checkout so a
+# read-only user-level store never blocks an install. Only the repo-local
+# store path is ignored; the lockfile stays tracked.
+.pnpm-store/
+/node_modules/
+# pnpm creates a lock directory next to the workspace it operates on.
+pnpm-store-operation-locks/
+
+# Runtime data (never commit biological uploads or job state)
+primer-data*/
+uploads/
+jobs/
+# The frontend job-history feature is source code, not runtime job state.
+!frontend/src/features/jobs/
+!frontend/src/features/jobs/**
+tmp/
+*.fai
+*.fasta
+*.fa
+# Checked-in benchmark source data; runtime biological uploads remain ignored.
+!tests/benchmark/genomes/
+!tests/benchmark/genomes/synthetic_10kb.fa
+*.fastq
+*.fq
+*.gff
+*.gff3
+*.gtf
+*.bed
+*.bam
+# Packaged demo references are source data, unlike runtime uploads.
+!primer3/web/reference_data/
+!primer3/web/reference_data/*.fasta
+!primer3/web/reference_data/*.gff3
+*.sam
+*.vcf
+
+# Third-party tool payloads are downloaded/staged under bin by release builds.
+# Keep only the small layout notes and manifest in Git.
+/bin/bowtie/*
+!/bin/bowtie/README.md
+/bin/samtools/*
+!/bin/samtools/README.md
+/bin/seqkit/*
+!/bin/seqkit/README.md
+
+# Local tools, agent state, plans, and review scratch files
+.agents/
+.agent-teams/
+.agent-runtime/
+.hermes/
+.slim/
+.ocr/
+.opencodereview/
+.ocrreviewrc.json
+.ignore
+skills/
+findings.md
+progress.md
+task_plan.md
+primer-web-hermes-prompt*.md
+.agent-loop-runner.cjs
+.cursor-openai-bridge.cjs
+.ark-crowdtest-display-prompt.txt
+
+# Local browser/runtime scratch and external reference reading (not release inputs)
+.browser-config/
+.browser-home/
+.browser-runtime/
+.runtime/
+.tool-tmp/
+.mamba-cache/
+.codex/
+.primer-web-nohup.pid
+frontend/*.exit
+frontend/.*-coord-check
+--full-page
+docs/*.pdf
+
+# Logs and editor/OS files
+*.log
+logs/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Editor/backup files
+*.old
+*.bak
+*~
+
+# Historical migration/review notes kept only in the local pre-release snapshot.
+/docs/operations/code-review-*.md
+/docs/operations/final-handoff.md
+/docs/operations/skill-usage-log.md
+
+# Retired monolithic application and its compatibility archaeology test.
+/primer3/web_legacy.py
+/tests/test_web.py
+
+# Retired packaging implementation and future-design-only documents.
+/packaging/build_executables.py
+/packaging/primer.spec
+/packaging/primer_entry.py
+/packaging/setup_ext.py
+/docs/architecture/primer-workbench-target-architecture.html
+/docs/architecture/server-multiuser-implementation-roadmap.md
+/docs/superpowers/
+
+# Rust build output, kept so a local `cargo build` in a checkout that still has
+# the historical layout cannot stage ~200 MB of artifacts.
+/target/
+
+# AI 项目记忆（当日会话随项目不共享）
+.ai-memory/*/
+!.ai-memory/project_memory.md
+!.ai-memory/handoff.md

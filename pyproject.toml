@@ -1,0 +1,112 @@
+[project]
+name = "primer-web"
+version = "3.9.3"
+description = "Primer3 Web Workbench - local PCR/qPCR/cloning/sequencing/CDS/promoter primer design"
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["primer3/src/libprimer3/LICENSE.txt"]
+requires-python = ">=3.14"
+
+dependencies = [
+    "fastapi>=0.151.0",
+    "uvicorn[standard]>=0.54.0",
+    "pydantic>=2.14.1",
+    "pydantic-settings>=2.16.0",
+    "python-multipart>=0.0.32",
+    "httpx>=0.28.1",
+    "pandas>=3.0.6",
+    "openpyxl>=3.1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/caoronglin/primer-workbench"
+Repository = "https://github.com/caoronglin/primer-workbench"
+
+[project.optional-dependencies]
+cloning = [
+    # 虚拟酶切与克隆检查的酶库。缺少它时端点返回 available:false，
+    # 而不是把空结果当成"没有位点"。
+    "biopython>=1.88",
+]
+synthesis = [
+    # 密码子/合成优化。缺少它时 /synthesis/optimize 在提交阶段就报
+    # unavailable，不会排一个注定失败的任务。求解时惰性导入，
+    # 普通引物设计路径不加载它。
+    "dnachisel>=3.2.16",
+    # 反向翻译走 numpy.random.randint，种子必须能真的控制基线。
+    "numpy>=2.5.4",
+    # 独立复核用 Biopython 重新翻译和重新找酶切位点，
+    # 不用求解器自己的说法当证据。
+    "biopython>=1.88",
+]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "httpx>=0.28.1",
+    "ruff>=0.17.1",
+    "build>=1.6.1",
+    "pyinstaller==6.22.3",
+    # tests/test_packaging.py 需要解析 .cnb.yml，必须显式声明，
+    # 否则在精简镜像（python:3.14-slim）里会以 ModuleNotFoundError 失败。
+    "pyyaml>=6.0.3",
+]
+
+[project.scripts]
+primer = "primer3.web:main"
+primer-web = "primer3.web:main"
+
+[build-system]
+requires = ["setuptools>=84.2.0", "wheel>=0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["primer3*"]
+exclude = ["tests*", "frontend*", "packaging*", "docs*", ".agents*", ".slim*"]
+
+[tool.setuptools.package-data]
+"primer3" = [
+    "web_assets/*.html",
+    "web_assets/*.js",
+    "web_assets/*.css",
+    "web_assets/*.map",
+    "web_assets/assets/*",
+    "web_assets/static/*",
+    "web/data/*.json",
+    "web/reference_data/*.fasta",
+    "web/reference_data/*.gff3",
+    "src/libprimer3/primer3_config/*",
+    "src/libprimer3/primer3_config/interpretations/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not legacy'"
+markers = [
+    "legacy: archived pre-v1 compatibility contract; not part of the supported release API",
+]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Vendored primer3-py 2.3.0 sources (patched for thread safety): keep the
+# upstream annotation style instead of mass-rewriting it away from upstream.
+"primer3/__init__.py" = ["UP006", "UP007", "UP035", "UP045"]
+"primer3/analysis.py" = ["UP006", "UP007", "UP035", "UP045", "N802"]
+"primer3/bindings.py" = ["UP006", "UP007", "UP035", "UP045", "N802"]
+"primer3/argdefaults.py" = ["UP006", "UP007", "UP035", "UP045", "N802"]
+"primer3/core.py" = ["UP006", "UP007", "UP035", "UP045", "N802"]
+# Test helpers whose import order must follow runtime path/env setup, and the
+# wrapper module that intentionally mirrors the primer3-py camelCase API.
+"tests/benchmark/test_s2_annotation_perf.py" = ["E402"]  # imports follow PRIMER_DATA_DIR setup
+"tests/save_thermo_values.py" = ["E402"]  # import follows sys.path setup
+"tests/wrappers.py" = ["N816"]  # mirrors the primer3-py camelCase API
