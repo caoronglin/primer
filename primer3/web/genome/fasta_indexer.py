@@ -171,12 +171,20 @@ def _tool_version(binary: Path, backend: str) -> str | None:
     )
     for args in (("--version",), ("version",)):
         try:
+            # 不能用 text=True：外部工具的 --version 输出里可能夹着非 UTF-8 字节
+            # （samtools 的编译信息就带一个字面 0xab，见 -ffile-prefix-map），
+            # 严格解码会在拿到版本号之前直接抛 UnicodeDecodeError，
+            # 让整个 FASTA 索引任务失败——表现为"基因组永远索引不出来"。
+            # 这里按字节读、再以 replace 容错解码：我们只要版本号，
+            # 不关心那几行编译信息里的乱码。
             completed = subprocess.run(
-                [str(binary), *args], capture_output=True, text=True, timeout=10, check=False
+                [str(binary), *args], capture_output=True, timeout=10, check=False
             )
         except (OSError, subprocess.SubprocessError):
             continue
-        text = f"{completed.stdout}\n{completed.stderr}"
+        stdout = completed.stdout.decode("utf-8", errors="replace")
+        stderr = completed.stderr.decode("utf-8", errors="replace")
+        text = f"{stdout}\n{stderr}"
         for pattern in patterns:
             match = pattern.search(text)
             if match:
@@ -200,11 +208,16 @@ def _run_external(
     else:
         command = [str(binary), "faidx", "--update-faidx", str(file_path), "-o", os.devnull]
     try:
-        completed = subprocess.run(command, capture_output=True, text=True, timeout=3600, check=False)
+        # 同样不能 text=True：samtools 会把命令行/编译信息回显到 stderr，
+        # 里面可能含非 UTF-8 字节。按字节读再容错解码，
+        # 否则一次成功的索引也会因为"解码失败"被当成失败。
+        completed = subprocess.run(command, capture_output=True, timeout=3600, check=False)
     except (OSError, subprocess.SubprocessError) as exc:
         raise FastaIndexBackendError(f"{backend} could not start: {exc}") from exc
+    out_text = completed.stdout.decode("utf-8", errors="replace")
+    err_text = completed.stderr.decode("utf-8", errors="replace")
     if completed.returncode != 0:
-        detail = (completed.stderr or completed.stdout).strip()[-800:]
+        detail = (err_text or out_text).strip()[-800:]
         raise FastaIndexBackendError(f"{backend} faidx failed: {detail}")
 
     candidates = _sidecar_candidates(file_path)
