@@ -1,6 +1,6 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Copy, Eye } from "lucide-react"
+import { Copy } from "lucide-react"
 
 /**
  * 序列文本预览 —— 与门户「代码预览」同一视觉语言（等宽 + 行号 + 语言标识）。
@@ -10,7 +10,12 @@ import { Copy, Eye } from "lucide-react"
  */
 export default function SequencePreview({ text, language = "FASTA", maxHeight = 320 }) {
   const [copied, setCopied] = useState(false)
+  const [wrap, setWrap] = useState(false)
   const lines = (text ?? "").split("\n")
+  // 长序列可能有数万行；按 1000 行分段渲染，避免一次创建大量 DOM。
+  const [visibleLines, setVisibleLines] = useState(1000)
+  useEffect(() => setVisibleLines(1000), [text])
+  const rendered = lines.slice(0, visibleLines)
 
   const copy = async () => {
     try {
@@ -50,6 +55,9 @@ export default function SequencePreview({ text, language = "FASTA", maxHeight = 
         <Button type="button" variant="ghost" size="sm" onClick={copy}>
           <Copy aria-hidden="true" /> {copied ? "已复制" : "复制"}
         </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={() => setWrap((v) => !v)}>
+          {wrap ? "不换行" : "自动换行"}
+        </Button>
       </div>
       <pre
         style={{
@@ -62,7 +70,7 @@ export default function SequencePreview({ text, language = "FASTA", maxHeight = 
           fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
         }}
       >
-        {lines.map((line, i) => (
+        {rendered.map((line, i) => (
           <div key={i} style={{ display: "flex", gap: 12 }}>
             <span
               style={{
@@ -74,12 +82,21 @@ export default function SequencePreview({ text, language = "FASTA", maxHeight = 
             >
               {i + 1}
             </span>
-            <span style={{ whiteSpace: "pre" }}>{line || " "}</span>
+            <span style={{ whiteSpace: wrap ? "pre-wrap" : "pre" }}>{line || " "}</span>
           </div>
         ))}
       </pre>
+      {visibleLines < lines.length ? (
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="w-full"
+          onClick={() => setVisibleLines((n) => Math.min(n + 1000, lines.length))}
+        >
+          显示后续 {Math.min(1000, lines.length - visibleLines)} 行（剩余 {lines.length - visibleLines} 行）
+        </Button>
+      ) : null}
     </div>
   )
 }
-
-export { Eye }
