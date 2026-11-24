@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react"
-import { Copy, RotateCcw, Upload, Play, Wand2, FileSearch, X, Loader2 } from "lucide-react"
+import { Copy, RotateCcw, Upload, Play, Wand2, FileSearch, X, Loader2, Eye } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import { useI18n } from "@/shared/lib/i18n"
 import SequenceMetrics from "@/shared/components/data-display/SequenceMetrics"
+import SequencePreview from "@/shared/components/data-display/SequencePreview"
 import StatusMessage from "@/shared/components/feedback/StatusMessage"
 import FormField from "@/shared/components/forms/FormField"
 import { apiClient } from "@/shared/api/client"
@@ -42,6 +43,8 @@ export default function SequencePrepPage({ initialSequence = "", onSequenceChang
   const [rcOutput, setRcOutput] = useState("")
   const [loading, setLoading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(null)
+  // 序列预览展开（只读，带行号）
+  const [showPreview, setShowPreview] = useState(false)
   const uploadAbortControllerRef = useRef(null)
   const fileRef = useRef(null)
 
@@ -219,6 +222,21 @@ export default function SequencePrepPage({ initialSequence = "", onSequenceChang
                 onChange={(e) => updateSequence(e.target.value)}
                 spellCheck={false}
               />
+              <div className="mt-2 flex justify-end">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowPreview((v) => !v)}
+                  disabled={!sequence}
+                >
+                  <Eye className="h-4 w-4" />
+                  {showPreview
+                    ? (language === "zh" ? "收起预览" : "Hide preview")
+                    : (language === "zh" ? "预览序列" : "Preview sequence")}
+                </Button>
+              </div>
+              {showPreview ? <SequencePreview text={sequence} language="FASTA" /> : null}
             </FormField>
 
             <div className="flex flex-wrap gap-2">
