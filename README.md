@@ -7,9 +7,9 @@
 > Local-first primer design workbench: FastAPI + React around a vendored Primer3 2.6.1.
 > Everything runs on your machine; no sequence ever leaves it.
 
-> **安全边界 / Security boundary：** v3.9.3 是**本地单用户**应用，默认只监听 `127.0.0.1`。
+> **安全边界 / Security boundary：** v2026.11.24 是**本地单用户**应用，默认只监听 `127.0.0.1`。
 > 它没有账号、鉴权和限流；要放到共享网络或公网，必须自己加**带认证的 TLS 反向代理**并限制请求速率与并发。
-> v3.9.3 is a single-user, loopback-only application with no authentication or
+> v2026.11.24 is a single-user, loopback-only application with no authentication or
 > rate limiting. Any shared or public deployment needs an authenticated TLS reverse
 > proxy with its own request-size, rate, and concurrency limits. See [SECURITY.md](SECURITY.md).
 

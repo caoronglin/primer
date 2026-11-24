@@ -21,13 +21,13 @@ def make_repo(tmp_path: Path, raw_intent: str | None, version: str = "3.9.3") ->
     )
     if raw_intent is not None:
         directory = tmp_path / ".github"
-        directory.mkdir()
+        directory.mkdir(exist_ok=True)
         (directory / "release-intent.json").write_text(raw_intent, encoding="utf-8")
     return tmp_path
 
 
 def test_current_release_intent_matches_project_version():
-    assert MODULE.release_tag(ROOT) == "v3.9.3"
+    assert MODULE.release_tag(ROOT) == "v2026.11.24"
 
 
 def test_release_intent_is_missing_for_normal_repositories(tmp_path):
@@ -49,6 +49,12 @@ def test_reject_unsafe_release_intent(tmp_path, raw_intent):
 
 def test_valid_semver_requires_exact_version(tmp_path):
     assert MODULE.release_tag(make_repo(tmp_path, '{"version":"3.9.3"}')) == "v3.9.3"
+
+
+def test_calendar_version_requires_exact_version(tmp_path):
+    assert MODULE.release_tag(make_repo(tmp_path, '{"version":"2026.11.24"}', "2026.11.24")) == "v2026.11.24"
+    with pytest.raises(ValueError):
+        MODULE.release_tag(make_repo(tmp_path, '{"version":"2026.11.25"}', "2026.11.24"))
 
 
 def test_invalid_json_does_not_fall_back(tmp_path):

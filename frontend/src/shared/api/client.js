@@ -12,6 +12,10 @@ function resolveBaseUrl() {
   if (typeof window !== "undefined" && window.__PRIMER_API_BASE__) {
     return window.__PRIMER_API_BASE__.replace(/\/$/, "")
   }
+  // 门户同源挂载时，API 也要带 /apps/primer 前缀；直连 8097 仍保持同源根路径。
+  if (typeof window !== "undefined" && window.location.pathname.startsWith("/apps/primer/")) {
+    return "/apps/primer";
+  }
   return (import.meta.env.VITE_API_URL || "").replace(/\/$/, "")
 }
 

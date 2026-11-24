@@ -24,6 +24,20 @@
   link), and it is wired into the CNB backend gate, the GitHub quality workflow and
   `scripts/release-gate.sh`.
 
+## [2026.11.24] - 2026-11-24
+
+### Added
+
+- **Sequence preview now scales to long inputs.** The preview renders 1000 lines at a time,
+  exposes a “show next lines” action, and supports toggling word wrap without changing the source.
+- **Portal SSO entry.** Primer3 accepts the LabSpace session through the portal login page and
+  returns to the design workspace after authentication.
+
+### Fixed
+
+- The container now binds the Vite build output directly, so newly built preview chunks are served
+  without committing hashed asset files.
+
 ## [3.9.3] - 2026-11-03
 
 ### Added

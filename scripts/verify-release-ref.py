@@ -14,12 +14,12 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION_TAG = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
+VERSION_TAG = re.compile(r"v(?:(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)|(?:19|20)[0-9]{2}\.(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12][0-9]|3[01]))\Z")
 
 
 def validate_tag(tag: str, project_version: str) -> None:
     if not VERSION_TAG.fullmatch(tag):
-        raise ValueError(f"release tag must be a stable semantic version (vX.Y.Z): {tag!r}")
+        raise ValueError(f"release tag must be a stable semantic version (vX.Y.Z) or calendar version (vYYYY.MM.DD): {tag!r}")
     if tag != f"v{project_version}":
         raise ValueError(f"release tag {tag!r} disagrees with pyproject.toml version {project_version!r}")
 
@@ -47,7 +47,7 @@ def verify_tag_provenance(tag: str, expected_sha: str | None = None) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tag", required=True, help="release tag, e.g. v3.8.5")
+    parser.add_argument("--tag", required=True, help="release tag, e.g. v3.8.5 or v2026.11.24")
     parser.add_argument("--expected-sha", default=None, help="workflow GITHUB_SHA")
     args = parser.parse_args()
     try:

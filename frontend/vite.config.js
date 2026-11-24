@@ -38,6 +38,8 @@ function vendorChunkName(moduleId) {
 }
 
 export default defineConfig({
+  // 门户同源入口：Nginx /apps/primer/ 会剥掉前缀转发到 18097。
+  base: '/apps/primer/',
   plugins: [react(), tailwindcss()],
   define: {
     // Single runtime source for the app-shell version strings.

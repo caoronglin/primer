@@ -146,7 +146,7 @@ export default function Sidebar({ activeView, onNavigate, collapsed = false }) {
       )}
     >
       <div className={cn("flex items-center gap-2 border-b px-3 py-3", collapsed && "justify-center px-0")}>
-        <img src="/static/brand-icon.svg" alt="" className="h-8 w-8" />
+        <img src={`${import.meta.env.BASE_URL}static/brand-icon.svg`} alt="" className="h-8 w-8" />
         {/* Collapsed, the wordmark is hidden but the accessible name stays:
             an unnamed banner is a landmark a screen reader cannot announce. */}
         <span className={cn("text-sm font-semibold leading-tight", collapsed && "sr-only")}>

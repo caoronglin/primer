@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\Z")
+CALENDAR_VERSION = re.compile(r"(?:19|20)[0-9]{2}\.(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12][0-9]|3[01])\Z")
 
 
 def release_tag(root: Path = ROOT) -> str | None:
@@ -26,8 +27,8 @@ def release_tag(root: Path = ROOT) -> str | None:
     if not isinstance(request, dict) or set(request) != {"version"}:
         raise ValueError("release intent must contain exactly one 'version' key")
     version = request["version"]
-    if not isinstance(version, str) or not SEMVER.fullmatch(version):
-        raise ValueError("release version must be a stable semantic version X.Y.Z")
+    if not isinstance(version, str) or not (SEMVER.fullmatch(version) or CALENDAR_VERSION.fullmatch(version)):
+        raise ValueError("release version must be a stable semantic version X.Y.Z or calendar version YYYY.MM.DD")
     with (root / "pyproject.toml").open("rb") as file:
         current = tomllib.load(file)["project"]["version"]
     if version != current:

@@ -15,8 +15,14 @@ SPEC.loader.exec_module(release)
 
 @pytest.mark.parametrize("tag", ["v3", "v3.8", "v3.8.5-rc1", "v03.8.5", "v3x8x5", "v3.8.5/foo"])
 def test_release_rejects_non_stable_tags(tag):
-    with pytest.raises(ValueError, match="stable semantic version"):
+    with pytest.raises(ValueError, match="stable semantic version|calendar version"):
         release.validate_tag(tag, "3.8.5")
+
+
+def test_calendar_release_tag():
+    release.validate_tag("v2026.11.24", "2026.11.24")
+    with pytest.raises(ValueError, match="disagrees"):
+        release.validate_tag("v2026.11.25", "2026.11.24")
 
 
 def test_release_tag_must_equal_project_version():
