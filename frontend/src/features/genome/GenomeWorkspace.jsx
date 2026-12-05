@@ -393,6 +393,17 @@ export default function GenomeWorkspace() {
   const pagedLibrary = libraryRaw && !Array.isArray(libraryRaw) ? libraryRaw : null
   const genomesList = pagedLibrary ? pagedLibrary.genomes : (Array.isArray(libraryRaw) ? libraryRaw : [])
   const libraryTotal = pagedLibrary ? Number(pagedLibrary.total) || 0 : genomesList.length
+
+  // 默认选中第一个基因组：不选中的话右侧详情区是一块占掉半屏的空白
+  // （提示"请先上传 FASTA"），而左侧明明已经列着可用基因组，用户会以为右边坏了。
+  // 只在"没有任何选中"时兜底，不覆盖用户的显式选择或 localStorage 里的记忆。
+  useEffect(() => {
+    if (genomeId) return
+    if (!genomesList.length) return
+    const first = genomesList[0]
+    const id = first?.genome_id || first?.id
+    if (id) setGenomeId(id)
+  }, [genomeId, genomesList])
   const libraryPending = libraryQuery.isPending
   const libraryError = libraryQuery.error
   const refetchLibrary = libraryQuery.refetch

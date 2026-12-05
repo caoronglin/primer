@@ -249,7 +249,9 @@ def register_error_handlers(app: FastAPI) -> None:
             request,
             422,
             "validation_error",
-            "Request validation failed",
+            # 界面默认中文（i18n.jsx language:"zh"），错误文案跟界面语言一致，
+            # 字段级原因在 details.errors 里由前端拼成"字段名：原因"。
+            "参数校验未通过",
             {"errors": [{k: v for k, v in item.items() if k != "ctx"} for item in exc.errors()]},
         )
 

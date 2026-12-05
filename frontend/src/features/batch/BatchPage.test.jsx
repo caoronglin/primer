@@ -88,7 +88,8 @@ describe("batch queue backoff", () => {
     const button = screen.getByRole("button", { name: "Start batch design" })
     await act(async () => { fireEvent.click(button) })
     expect(screen.getByText("The job queue is busy. Wait 2 seconds before submitting again.")).toBeTruthy()
-    fireEvent.click(screen.getAllByRole("button", { name: "Close" })[0])
+    // 提交失败现在用**内联提示条**（不是模态框）：关闭按钮是 Dismiss。
+    fireEvent.click(screen.getAllByRole("button", { name: "Dismiss" })[0])
     fireEvent.change(input, { target: { value: ">seq2\nTTTTAAAA" } })
     expect(input.disabled).toBe(false)
     expect(button.disabled).toBe(true)

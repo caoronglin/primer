@@ -27,7 +27,7 @@ import { Badge } from "@/components/ui/badge"
 import { useT } from "@/shared/lib/i18n"
 import { parseRegions, regionsToPairs } from "@/shared/lib/regions"
 import ProgressBar from "@/shared/components/feedback/ProgressBar"
-import AlertDialog from "@/shared/components/feedback/AlertDialog"
+import StatusMessage from "@/shared/components/feedback/StatusMessage"
 import { useSubmitBatch, useBatchJob, useGenomes, downloadExport } from "@/shared/api/hooks"
 import { isActiveJobStatus, normalizeJobStatus } from "@/features/jobs/useJobHistory"
 import { cn } from "@/lib/utils"
@@ -379,7 +379,18 @@ export default function BatchPage() {
 
   return (
     <div className="page-shell grid min-w-0 gap-4 xl:grid-cols-[minmax(0,400px)_minmax(0,1fr)] xl:gap-5">
-      <AlertDialog open={Boolean(submitError)} title={t("status.error")} description={submitError || ""} onClose={() => setSubmitError(null)} />
+      {/* 提交失败用**内联提示条**，不用模态框：
+          模态框会挡住输入区，用户想改一个参数得先关掉弹窗再重新找；
+          内联提示条就放在页面顶部，改完参数直接再提交。 */}
+      {submitError ? (
+        <StatusMessage
+          type="error"
+          title={t("status.error")}
+          onDismiss={() => setSubmitError(null)}
+        >
+          {submitError}
+        </StatusMessage>
+      ) : null}
       {/* Left: Input panel */}
       <div className="min-w-0 space-y-4">
         <Card>
